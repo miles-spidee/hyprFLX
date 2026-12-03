@@ -1,0 +1,37 @@
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+NFRAMES = 96;
+for (i = 0; i < NFRAMES; i++)
+    frame[i] = Image("f-" + i + ".png");
+
+W = Window.GetWidth();
+H = Window.GetHeight();
+
+sprite = Sprite();
+sprite.SetX(W / 2 - frame[0].GetWidth() / 2);
+sprite.SetY(H / 2 - frame[0].GetHeight() / 2);
+sprite.SetImage(frame[0]);
+
+bar_full = Math.Int(W * 0.30);
+bar_img = Image("bar.png");
+bar = Sprite();
+bar.SetX(W / 2 - bar_full / 2);
+bar.SetY(H - 60);
+bar.SetOpacity(0.0);
+
+counter = 0;
+fun refresh() {
+    counter++;
+    idx = Math.Int(counter / 2) % NFRAMES;
+    sprite.SetImage(frame[idx]);
+}
+Plymouth.SetRefreshFunction(refresh);
+
+fun progress(time, p) {
+    w = Math.Int(bar_full * p);
+    if (w < 2) w = 2;
+    bar.SetImage(bar_img.Scale(w, 3));
+    bar.SetOpacity(0.9);
+}
+Plymouth.SetBootProgressFunction(progress);

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Spider Glitch
+Description=Spider-Verse eyes glitch loop
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/spiderglitch
+ScriptFile=/usr/share/plymouth/themes/spiderglitch/spiderglitch.script
